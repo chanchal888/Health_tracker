@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health | WellNest</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/health.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/images/icons8-medical-50 (1).png" alt="WellNest Logo">
+                    <h2>WellNest</h2>
+                </div>
+                <button class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="medicine.html">
+                            <i class="fas fa-pills"></i>
+                            <span>Medicine</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="health.html">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Health</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-outline">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Health Tracking</h1>
+                <div class="header-actions">
+                    <button id="addHealthLogBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Log</span>
+                    </button>
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">1</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <div class="health-tabs">
+                    <button class="tab-btn active" data-tab="today">Today</button>
+                    <button class="tab-btn" data-tab="logs">All Logs</button>
+                    <button class="tab-btn" data-tab="trends">Trends</button>
+                </div>
+
+                <div class="tab-content active" id="today-tab">
+                    <div class="health-cards">
+                        <div class="health-card water">
+                            <div class="health-card-header">
+                                <div class="health-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <h3>Water Intake</h3>
+                            </div>
+                            <div class="health-card-body">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 65%;"></div>
+                                </div>
+                                <div class="health-stats">
+                                    <span class="current-value">1300ml</span>
+                                    <span class="target-value">/ 2000ml</span>
+                                </div>
+                            </div>
+                            <div class="health-card-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="health-card sleep">
+                            <div class="health-card-header">
+                                <div class="health-icon">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <h3>Sleep</h3>
+                            </div>
+                            <div class="health-card-body">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 80%;"></div>
+                                </div>
+                                <div class="health-stats">
+                                    <span class="current-value">6.5h</span>
+                                    <span class="target-value">/ 8h</span>
+                                </div>
+                            </div>
+                            <div class="health-card-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="health-card steps">
+                            <div class="health-card-header">
+                                <div class="health-icon">
+                                    <i class="fas fa-walking"></i>
+                                </div>
+                                <h3>Steps</h3>
+                            </div>
+                            <div class="health-card-body">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 45%;"></div>
+                                </div>
+                                <div class="health-stats">
+                                    <span class="current-value">4500</span>
+                                    <span class="target-value">/ 10000</span>
+                                </div>
+                            </div>
+                            <div class="health-card-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="health-card calories">
+                            <div class="health-card-header">
+                                <div class="health-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <h3>Calories</h3>
+                            </div>
+                            <div class="health-card-body">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 60%;"></div>
+                                </div>
+                                <div class="health-stats">
+                                    <span class="current-value">1800</span>
+                                    <span class="target-value">/ 2200 kcal</span>
+                                </div>
+                            </div>
+                            <div class="health-card-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="logs-tab">
+                    <div class="health-log-filters">
+                        <select id="logCategory">
+                            <option value="all">All Categories</option>
+                            <option value="water">Water</option>
+                            <option value="sleep">Sleep</option>
+                            <option value="steps">Steps</option>
+                            <option value="calories">Calories</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="date" id="logDate" value="2023-06-15">
+                    </div>
+                    <div class="health-log-filters">
+                        <select id="logCategory">
+                            <option value="all">All Categories</option>
+                            <option value="water">Water</option>
+                            <option value="sleep">Sleep</option>
+                            <option value="steps">Steps</option>
+                            <option value="calories">Calories</option>
+                        </select>
+                        <input type="date" id="logDate">
+                    </div>
+                    <div class="health-log-list">
+                        <div class="log-item water">
+                            <div class="log-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="log-details">
+                                <h3>Water Intake</h3>
+                                <p>Added 250ml of water</p>
+                                <span class="log-time">10:30 AM</span>
+                            </div>
+                            <div class="log-value">
+                                +250ml
+                            </div>
+                        </div>
+                        <div class="log-item sleep">
+                            <div class="log-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="log-details">
+                                <h3>Sleep</h3>
+                                <p>Recorded night sleep</p>
+                                <span class="log-time">8:00 AM</span>
+                            </div>
+                            <div class="log-value">
+                                6.5h
+                            </div>
+                        </div>
+                        <div class="log-item steps">
+                            <div class="log-icon">
+                                <i class="fas fa-walking"></i>
+                            </div>
+                            <div class="log-details">
+                                <h3>Steps</h3>
+                                <p>Morning walk</p>
+                                <span class="log-time">7:30 AM</span>
+                            </div>
+                            <div class="log-value">
+                                +2500
+                            </div>
+                        </div>
+                        <div class="log-item calories">
+                            <div class="log-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="log-details">
+                                <h3>Calories</h3>
+                                <p>Breakfast</p>
+                                <span class="log-time">8:45 AM</span>
+                            </div>
+                            <div class="log-value">
+                                +450 kcal
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="trends-tab">
+                    <div class="trend-filters">
+                        <select id="trendMetric">
+                            <option value="water">Water Intake</option>
+                            <option value="sleep">Sleep</option>
+                            <option value="steps">Steps</option>
+                            <option value="calories">Calories</option>
+                        </select>
+                        <select id="trendPeriod">
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                            <option value="3months">Last 3 Months</option>
+                        </select>
+                    </div>
+                    <div class="trend-chart">
+                        <canvas id="healthTrendChart"></canvas>
+                    </div>
+                    <div class="trend-stats">
+                        <div class="stat-card">
+                            <h3>Average</h3>
+                            <p class="stat-value">1750ml</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Best Day</h3>
+                            <p class="stat-value">2100ml</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Consistency</h3>
+                            <p class="stat-value">85%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Health Log Modal -->
+    <div class="modal" id="addHealthLogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Health Log</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addHealthLogForm">
+                    <div class="form-group">
+                        <label for="logCategory">Category</label>
+                        <select id="logCategory" name="logCategory" required>
+                            <option value="water">Water Intake</option>
+                            <option value="sleep">Sleep</option>
+                            <option value="steps">Steps</option>
+                            <option value="calories">Calories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="logValue">Value</label>
+                        <input type="number" id="logValue" name="logValue" required>
+                        <span class="unit" id="logUnit">ml</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="logTime">Time</label>
+                        <input type="time" id="logTime" name="logTime" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="logNotes">Notes (Optional)</label>
+                        <textarea id="logNotes" name="logNotes" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/health.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/charts.js"></script>
+          <!-- Add this after other JS files -->
+    <script src="assets/js/reminders.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script !src="assets/js/audio.js"></script>
+
+</body>
+</html>

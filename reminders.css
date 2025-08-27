@@ -1,0 +1,295 @@
+/* ============================================================
+   Reminder Notification Styles - Matches Profile Design
+   File: assets/css/reminders.css
+   ============================================================ */
+
+/* =============================
+   In-App Notification
+   ============================= */
+.in-app-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 380px;
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--primary-teal);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.notification-content {
+    padding: 1.5rem;
+}
+
+.notification-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--teal-light);
+    color: var(--primary-teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.notification-text h3 {
+    margin: 0 0 0.25rem 0;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.notification-text p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.notification-details {
+    background-color: var(--teal-light);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin: 0.75rem 0;
+}
+
+.notification-detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.notification-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.notification-detail-label {
+    font-weight: 500;
+    color: var(--primary-teal);
+}
+
+.notification-detail-value {
+    color: var(--text-color);
+    text-align: right;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.notification-actions .btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Slide-In Animation */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =============================
+   Dark Mode Compatibility
+   ============================= */
+body.dark-mode .in-app-notification {
+    background-color: var(--white);
+    border-left-color: var(--primary-teal);
+}
+
+body.dark-mode .notification-text h3,
+body.dark-mode .notification-detail-value {
+    color: var(--text-color);
+}
+
+body.dark-mode .notification-details {
+    background-color: rgba(0, 191, 165, 0.1);
+}
+
+/* =============================
+   Reminder Settings Section
+   ============================= */
+.reminder-options {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+}
+
+.reminder-options .checkbox-container {
+    margin-bottom: 1rem;
+    display: block;
+}
+
+#reminderSettings,
+#healthReminderSettings,
+#weeklySummarySettings {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Hidden Utility */
+.hidden {
+    display: none !important;
+}
+
+/* =============================
+   Audio Error Message
+   ============================= */
+.audio-error-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    text-align: center;
+    max-width: 300px;
+}
+
+.audio-error-message p {
+    margin-bottom: 1rem;
+}
+
+.audio-error-message button {
+    margin-top: 0.5rem;
+}
+
+/* =============================
+   Volume Slider
+   ============================= */
+input[type="range"] {
+    width: 150px;
+    height: 8px;
+    -webkit-appearance: none;
+    background: var(--border-color);
+    border-radius: 4px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.test-sound-btn {
+    margin-top: 0.5rem;
+}
+
+/* =============================
+   Responsive Adjustments
+   ============================= */
+@media (max-width: 576px) {
+    .in-app-notification {
+        width: calc(100% - 2rem);
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .notification-actions {
+        flex-direction: column;
+    }
+}
+
+/* =============================
+   Reminder Settings in Profile
+   ============================= */
+.settings-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.settings-section h3 {
+    color: var(--primary-teal);
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--bg-dark);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info h4 {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.setting-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.setting-item input[type="range"] {
+    width: 150px;
+}
+
+.volume-toggle-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--primary-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s;
+}
+
+.volume-toggle-btn:hover {
+    color: var(--primary-color);
+}
+
+/* =============================
+   Danger Zone Styling
+   ============================= */
+.danger-zone {
+    border-left: 4px solid var(--accent-color);
+}
+
+.danger-zone h3 {
+    color: var(--accent-color);
+}

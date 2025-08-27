@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | WellNest</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/reminders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/images/icons8-medical-50 (1).png" alt="WellNest Logo">
+                    <h2>WellNest</h2>
+                </div>
+                <button class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="medicine.html">
+                            <i class="fas fa-pills"></i>
+                            <span>Medicine</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="health.html">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Health</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-outline">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>My Profile</h1>
+                <div class="header-actions">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">0</span>
+                    </div>
+                    <div class="user-profile">
+                        <img id="headerProfileImg" src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="profileAvatarImg" src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile">
+                        <button class="btn btn-outline change-avatar">Change Photo</button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">John Doe</h2>
+                        <p class="member-since">Member since June 2023</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">28</span>
+                                <span class="stat-label">Medications</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">92%</span>
+                                <span class="stat-label">Adherence</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">45</span>
+                                <span class="stat-label">Health Logs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="personal">Personal Info</button>
+                    <button class="tab-btn" data-tab="health">Health Profile</button>
+                    <button class="tab-btn" data-tab="reminders">Reminders</button>
+                    <button class="tab-btn" data-tab="settings">Settings</button>
+                </div>
+
+                <div class="tab-content active" id="personal-tab">
+                    <form id="personalInfoForm" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">Date of Birth</label>
+                            <input type="date" id="birthDate" name="birthDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelPersonalChanges" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="health-tab">
+                    <form id="healthProfileForm" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="height" name="height" min="100" max="250">
+                                    <span class="unit">cm</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="weight" name="weight" min="30" max="200">
+                                    <span class="unit">kg</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Type</label>
+                            <div class="radio-group">
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="A+">
+                                    <span class="radio-checkmark"></span>
+                                    A+
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="A-">
+                                    <span class="radio-checkmark"></span>
+                                    A-
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="B+">
+                                    <span class="radio-checkmark"></span>
+                                    B+
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="B-">
+                                    <span class="radio-checkmark"></span>
+                                    B-
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="AB+">
+                                    <span class="radio-checkmark"></span>
+                                    AB+
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="AB-">
+                                    <span class="radio-checkmark"></span>
+                                    AB-
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="O+">
+                                    <span class="radio-checkmark"></span>
+                                    O+
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="bloodType" value="O-">
+                                    <span class="radio-checkmark"></span>
+                                    O-
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Chronic Conditions</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="conditions" value="diabetes">
+                                    <span class="checkmark"></span>
+                                    Diabetes
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="conditions" value="hypertension">
+                                    <span class="checkmark"></span>
+                                    Hypertension
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="conditions" value="asthma">
+                                    <span class="checkmark"></span>
+                                    Asthma
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="conditions" value="heart-disease">
+                                    <span class="checkmark"></span>
+                                    Heart Disease
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="conditions" value="other">
+                                    <span class="checkmark"></span>
+                                    Other
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Allergies</label>
+                            <div class="tags-input">
+                                <div class="tags-container" id="allergiesContainer">
+                                    <input type="text" id="allergyInput" placeholder="Add an allergy">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergencyContact">Emergency Contact</label>
+                            <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Name and phone number">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelHealthChanges" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="reminders-tab">
+                    <form id="remindersForm" class="profile-form">
+                        <div class="form-group">
+                            <label>Medicine Reminders</label>
+                            <div class="reminder-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="enableMedReminders" name="enableMedReminders">
+                                    <span class="checkmark"></span>
+                                    Enable Medicine Reminders
+                                </label>
+                                <div id="reminderSettings" class="hidden">
+                                    <div class="form-group">
+                                        <label for="reminderFrequency">Reminder Frequency</label>
+                                        <select id="reminderFrequency" name="reminderFrequency">
+                                            <option value="30">30 minutes before</option>
+                                            <option value="60">1 hour before</option>
+                                            <option value="120" selected>2 hours before</option>
+                                            <option value="180">3 hours before</option>
+                                            <option value="custom">Custom time</option>
+                                        </select>
+                                    </div>
+                                    <div id="customReminderTime" class="form-group hidden">
+                                        <label for="customReminderMinutes">Custom Reminder Time (minutes)</label>
+                                        <input type="number" id="customReminderMinutes" name="customReminderMinutes" min="5" max="1440" placeholder="Enter minutes before">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reminderSound">Reminder Sound</label>
+                                        <select id="reminderSound" name="reminderSound">
+                                            <option value="chime">Gentle Chime</option>
+                                            <option value="bell">Classic Bell</option>
+                                            <option value="alarm">Alarm Tone</option>
+                                            <option value="none">No Sound</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Health Goals Reminders</label>
+                            <div class="reminder-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="enableHealthReminders" name="enableHealthReminders">
+                                    <span class="checkmark"></span>
+                                    Enable Health Goals Reminders
+                                </label>
+                                <div id="healthReminderSettings" class="hidden">
+                                    <div class="form-group">
+                                        <label for="healthReminderTime">Daily Reminder Time</label>
+                                        <input type="time" id="healthReminderTime" name="healthReminderTime" value="09:00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Remind Me To Log</label>
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="healthReminderMetrics" value="water">
+                                                <span class="checkmark"></span>
+                                                Water Intake
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="healthReminderMetrics" value="sleep">
+                                                <span class="checkmark"></span>
+                                                Sleep
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="healthReminderMetrics" value="steps">
+                                                <span class="checkmark"></span>
+                                                Steps
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="healthReminderMetrics" value="medication">
+                                                <span class="checkmark"></span>
+                                                Medication
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weekly Summary Report</label>
+                            <div class="reminder-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="enableWeeklySummary" name="enableWeeklySummary">
+                                    <span class="checkmark"></span>
+                                    Enable Weekly Health Summary
+                                </label>
+                                <div id="weeklySummarySettings" class="hidden">
+                                    <div class="form-group">
+                                        <label for="summaryDay">Delivery Day</label>
+                                        <select id="summaryDay" name="summaryDay">
+                                            <option value="0">Sunday</option>
+                                            <option value="1">Monday</option>
+                                            <option value="2">Tuesday</option>
+                                            <option value="3">Wednesday</option>
+                                            <option value="4">Thursday</option>
+                                            <option value="5">Friday</option>
+                                            <option value="6" selected>Saturday</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="summaryTime">Delivery Time</label>
+                                        <input type="time" id="summaryTime" name="summaryTime" value="18:00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Report Includes</label>
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="summarySections" value="medication" checked>
+                                                <span class="checkmark"></span>
+                                                Medication Adherence
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="summarySections" value="health" checked>
+                                                <span class="checkmark"></span>
+                                                Health Metrics
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="summarySections" value="goals" checked>
+                                                <span class="checkmark"></span>
+                                                Goal Progress
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" name="summarySections" value="insights">
+                                                <span class="checkmark"></span>
+                                                Health Insights
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelRemindersChanges" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Reminders</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="settings-tab">
+                    <div class="settings-section">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Dark Mode</h4>
+                                <p>Switch between light and dark theme</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Font Size</h4>
+                                <p>Adjust the text size</p>
+                            </div>
+                            <select id="fontSize">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Reminder Settings</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Reminder Volume</h4>
+                                <p>Adjust the volume of reminder sounds</p>
+                            </div>
+                            <input type="range" id="reminderVolume" min="0" max="1" step="0.1" value="0.7">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Enable Reminder Sounds</h4>
+                                <p>Toggle reminder sounds on/off</p>
+                                <button class="volume-toggle-btn" aria-label="Toggle volume"></button>
+
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="enableAudio" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section danger-zone">
+                        <h3>Data Management</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Export Data</h4>
+                                <p>Download all your health data as a CSV file</p>
+                            </div>
+                            <button id="exportDataBtn" class="btn btn-outline">Export Data</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Delete Account</h4>
+                                <p>Permanently delete your account and all data</p>
+                            </div>
+                            <button id="deleteAccountBtn" class="btn btn-danger">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Avatar Change Modal -->
+    <div class="modal" id="avatarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Profile Picture</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-options">
+                    <div class="avatar-option selected" data-avatar="https://randomuser.me/api/portraits/men/32.jpg">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Avatar 1">
+                    </div>
+                    <div class="avatar-option" data-avatar="https://randomuser.me/api/portraits/women/44.jpg">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Avatar 2">
+                    </div>
+                    <div class="avatar-option" data-avatar="https://randomuser.me/api/portraits/men/22.jpg">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Avatar 3">
+                    </div>
+                    <div class="avatar-option" data-avatar="https://randomuser.me/api/portraits/women/63.jpg">
+                        <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Avatar 4">
+                    </div>
+                    <div class="avatar-option upload-option">
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                        <label for="avatarUpload" class="upload-label">
+                            <i class="fas fa-plus"></i>
+                            <span>Upload</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="avatar-preview">
+                    <img id="uploadedAvatar" src="" alt="Uploaded Avatar">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline close-modal">Cancel</button>
+                    <button id="saveAvatarBtn" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Test Modal -->
+    <div class="modal" id="notificationTestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Medicine Reminder</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-content">
+                    <div class="notification-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="notification-text">
+                        <h3>Time to take your medication!</h3>
+                        <p>It's time to take your scheduled medication.</p>
+                    </div>
+                </div>
+                <audio id="reminderAudio" src="assets/sounds/chime.mp3" preload="auto"></audio>
+                <div class="notification-actions">
+                    <button id="snoozeReminder" class="btn btn-outline">Snooze (10 min)</button>
+                    <button id="dismissReminder" class="btn btn-primary">I've taken it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script src="assets/js/reminders.js"></script>
+    <script src="assets/js/audio.js"></script>
+</body>
+</html>

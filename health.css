@@ -1,0 +1,219 @@
+/* Health Tracking Specific Styles - Matched with Dashboard Theme */
+
+/* Health Cards */
+.health-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.health-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md); /* Consistent border radius */
+    box-shadow: var(--shadow-sm); /* Consistent shadow */
+    padding: 1.5rem;
+    transition: var(--transition);
+}
+
+.health-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md); /* On-hover consistent elevation */
+}
+
+.health-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.health-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--white);
+}
+
+.health-card.water .health-icon {
+    background-color: var(--primary-teal);
+}
+
+.health-card.sleep .health-icon {
+    background-color: var(--accent-purple);
+}
+
+.health-card.steps .health-icon {
+    background-color: var(--primary-blue);
+}
+
+.health-card.calories .health-icon {
+    background-color: var(--accent-orange);
+}
+
+.health-card-body {
+    margin-bottom: 1rem;
+}
+
+.health-stats {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.current-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.target-value {
+    color: var(--text-lighter);
+}
+
+/* Health Log List */
+.health-log-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.health-log-filters select,
+.health-log-filters input {
+    flex: 1;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--bg-dark);
+    color: var(--text-color);
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.75rem;
+}
+
+.log-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.log-item.water .log-icon {
+    background-color: var(--primary-teal);
+}
+
+.log-item.sleep .log-icon {
+    background-color: var(--accent-purple);
+}
+
+.log-item.steps .log-icon {
+    background-color: var(--primary-blue);
+}
+
+.log-item.calories .log-icon {
+    background-color: var(--accent-orange);
+}
+
+.log-details {
+    flex: 1;
+}
+
+.log-details h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-color);
+}
+
+.log-details p {
+    font-size: 0.875rem;
+    color: var(--gray-text);
+    margin-bottom: 0.25rem;
+}
+
+.log-time {
+    font-size: 0.75rem;
+    color: var(--text-lighter);
+}
+
+.log-value {
+    font-weight: 600;
+}
+
+.log-item.water .log-value {
+    color: var(--primary-teal);
+}
+
+.log-item.sleep .log-value {
+    color: var(--accent-purple);
+}
+
+.log-item.steps .log-value {
+    color: var(--primary-blue);
+}
+
+.log-item.calories .log-value {
+    color: var(--accent-orange);
+}
+
+.no-logs {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+}
+
+/* Trends Tab */
+.trend-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.trend-filters select {
+    flex: 1;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--bg-dark);
+    color: var(--text-color);
+}
+
+.trend-chart {
+    height: 300px;
+    margin-bottom: 2rem;
+}
+
+.trend-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+/* Health Log Modal */
+.input-with-unit {
+    position: relative;
+}
+
+#logUnit {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-text);
+}

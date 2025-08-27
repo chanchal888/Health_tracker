@@ -1,0 +1,163 @@
+/* Medicine Management Specific Styles */
+
+/* Time Segments */
+.time-segment {
+    margin-bottom: 2rem;
+}
+
+.time-segment h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.time-segment.morning h2::before {
+    content: "☀️";
+}
+
+.time-segment.afternoon h2::before {
+    content: "⛅";
+}
+
+.time-segment.evening h2::before {
+    content: "🌙";
+}
+
+/* Medication List */
+.medication-list {
+    background-color: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.medication-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--bg-dark);
+    transition: var(--transition);
+}
+
+.medication-item:hover {
+    background-color: var(--bg-color);
+}
+
+.medication-item:last-child {
+    border-bottom: none;
+}
+
+.medication-info {
+    flex: 1;
+}
+
+.medication-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--primary-color);
+}
+
+.medication-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.medication-meta span {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+}
+
+.medication-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.no-medications {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+.status-badge.active {
+    background-color: var(--secondary-light);
+    color: var(--secondary-dark);
+}
+
+.status-badge.completed {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* History Tab */
+.history-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.history-filters select {
+    flex: 1;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.history-chart {
+    height: 300px;
+    margin-top: 2rem;
+}
+
+/* Schedule Options */
+.schedule-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.custom-times {
+    margin-top: 1rem;
+}

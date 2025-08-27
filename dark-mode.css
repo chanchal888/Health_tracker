@@ -1,0 +1,66 @@
+/* Dark Mode Styles */
+body.dark-mode {
+    --primary-blue: #3b82f6;
+    --primary-teal: #14b8a6;
+    --teal-dark: #0d9488;
+    --teal-light: #0f766e;
+    --blue-dark: #1d4ed8;
+    --blue-light: #1e3a8a;
+    --accent-color: #ef4444;
+    --accent-dark: #dc2626;
+    --accent-light: #991b1b;
+    --white: #1e293b;
+    --gray-text: #94a3b8;
+    --text-color: #f8fafc;
+    --text-light: #cbd5e1;
+    --text-lighter: #64748b;
+    --bg-color: #0f172a;
+    --bg-dark: #1e293b;
+    --black: #f8fafc;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+body.dark-mode .header,
+body.dark-mode .main-header,
+body.dark-mode .sidebar,
+body.dark-mode .feature-card,
+body.dark-mode .stat-card,
+body.dark-mode .upcoming-medications,
+body.dark-mode .health-trends,
+body.dark-mode .modal-content,
+body.dark-mode .profile-form,
+body.dark-mode .settings-section {
+    background-color: var(--white);
+    color: var(--text-color);
+}
+
+body.dark-mode .btn-outline {
+    color: var(--text-color);
+    border-color: var(--text-color);
+}
+
+body.dark-mode .btn-outline:hover {
+    background-color: var(--bg-dark);
+}
+
+/* Font Size Settings */
+body.font-small {
+    font-size: 14px;
+}
+
+body.font-medium {
+    font-size: 16px;
+}
+
+body.font-large {
+    font-size: 18px;
+}
+
+body.font-small h1 { font-size: 2rem; }
+body.font-small h2 { font-size: 1.5rem; }
+body.font-small h3 { font-size: 1.25rem; }
+
+body.font-large h1 { font-size: 3rem; }
+body.font-large h2 { font-size: 2rem; }
+body.font-large h3 { font-size: 1.75rem; }
